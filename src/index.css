@@ -1,0 +1,297 @@
+:root {
+  color-scheme: light dark;
+
+  --cover: #1f4d3f;
+  --foil: #e6cd83;
+  --sheet: #fbfcfa;
+  --rule: #bcd0da;
+  --ink: #1c2723;
+  --ink-muted: #55635d;
+  --action: #1f4d3f;
+  --action-ink: #ffffff;
+  --stamp: #c5301d;
+  --focus: #2f7fb8;
+
+  font-family:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans JP',
+    system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cover: #0e1f19;
+    --foil: #d8bf78;
+    --sheet: #1a2621;
+    --rule: #3a4d52;
+    --ink: #e7ece8;
+    --ink-muted: #a0aea7;
+    --action: #9accb7;
+    --action-ink: #0e1f19;
+    --stamp: #f26a50;
+    --focus: #7fc0ec;
+  }
+}
+
+*,
+*::before {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cover);
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 8vh, 5rem) 1rem 3rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 0.25rem 0.75rem;
+  color: var(--foil);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.app-header p {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet {
+  padding: 1.25rem clamp(1rem, 4vw, 1.75rem) 1rem;
+  border-radius: 6px;
+  background: var(--sheet);
+}
+
+.add-form,
+.edit-form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.text-field {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.25rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink-muted);
+  border-radius: 0;
+  background: none;
+}
+
+.text-field::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.text-field:focus {
+  outline: none;
+  border-bottom-color: var(--focus);
+  box-shadow: 0 1px 0 var(--focus);
+}
+
+.button-primary {
+  flex: none;
+  padding: 0 1.25rem;
+  background: var(--action);
+  color: var(--action-ink);
+  font-weight: 600;
+}
+
+.button-quiet {
+  flex: none;
+  padding: 0 0.5rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+/* 文字の右端を、上の「追加」ボタンの右端にそろえる */
+.todo .button-quiet:last-child {
+  margin-right: -0.5rem;
+}
+
+.button-quiet:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.alert {
+  margin: 1rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--stamp);
+}
+
+.filters {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.filters button {
+  margin-bottom: -1px;
+  padding: 0 0.125rem;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--ink-muted);
+}
+
+.filters button:hover {
+  color: var(--ink);
+}
+
+.filters button[aria-pressed='true'] {
+  border-bottom-color: var(--action);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-list li {
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.todo {
+  display: flex;
+  align-items: center;
+}
+
+.todo label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.todo-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stamp:checked + .todo-text {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+/* チェックボックス。未完了は押印欄の点線の丸、完了は朱色の「済」の印 */
+.stamp {
+  position: relative;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border: 1.5px dashed var(--ink-muted);
+  border-radius: 50%;
+  appearance: none;
+  cursor: pointer;
+}
+
+.stamp::before {
+  position: absolute;
+  top: calc(50% - 1rem);
+  left: calc(50% - 1rem);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--stamp);
+  border-radius: 50%;
+  color: var(--stamp);
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+  content: '済';
+  content: '済' / '';
+  opacity: 0;
+  transform: rotate(-10deg) scale(1.6);
+}
+
+.stamp:checked {
+  border-color: transparent;
+}
+
+.stamp:checked::before {
+  opacity: 1;
+  transform: rotate(-10deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp:checked::before {
+    transition:
+      transform 160ms ease-in,
+      opacity 80ms ease-in;
+  }
+}
+
+.empty {
+  margin: 0;
+  padding: 1.5rem 0;
+  color: var(--ink-muted);
+}
+
+.clear-completed {
+  margin-top: 0.75rem;
+  margin-left: -0.5rem;
+}
+
+@media (max-width: 30rem) {
+  .edit-form {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .edit-form .text-field {
+    flex-basis: 100%;
+  }
+}

@@ -27,6 +27,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 別のタブでの変更は `storage` イベントで取り込む。これがないと、古い一覧で上書きして他のタブの変更を消してしまう。
 - 絞り込みと入力中の文字は保存せず、各コンポーネントのstateに持つ。
 
+## デプロイ
+
+`master` へのプッシュが、そのまま本番への公開になる。`.github/workflows/deploy.yml` がリント、テスト、ビルドを行い、すべて成功すると https://takenaka1.github.io/todo261225/ を更新する。
+
+サブフォルダーで配信されるため、`vite.config.ts` の `base` は相対パス（`./`）にしてある。URLの異なるページ（ルーティング）を加えると、深い階層のURLで読み込みに失敗するので、`/todo261225/` に変える。
+
 ## 注意点
 
 - **`Todo` に項目を足すとき**: `storage.ts` の `isTodo` に合わないデータは読み込み時に捨てられ、次の保存で完全に消える。必須項目を足す場合は、保存済みの古いデータに既定値を補う処理も入れる。
